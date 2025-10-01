@@ -43,16 +43,6 @@ class SearchFilter(TypedDict):
     options: Optional[List[FilterOptions]]
 
 
-#----------------------
-# DATA
-#----------------------
-
-
-
-#----------------------
-# APPLICATION
-#----------------------
-
 client = WebClient(token=os.environ.get("SLACK_BOT_TOKEN"), base_url="https://slack.com/api/")
 app = App(client=client)
 
@@ -112,9 +102,6 @@ def handle_search_step_event(
 def handle_filters_step_event(
     ack: Ack, inputs: dict, fail: Fail, complete: Complete, logger: logging.Logger
 ):
-    # logger.info("Function inputs received:")
-    # logger.info(f"inputs: {json.dumps(inputs, indent=2)}")
-
     try:
         filters: List[SearchFilter] = [
             {
